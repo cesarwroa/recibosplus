@@ -1201,7 +1201,7 @@
       const btn = document.createElement('button');
       btn.id = 'rp-emp-recibos-btn';
       btn.type = 'button';
-      btn.textContent = 'ðŸ“„ MIS RECIBOS DE SUELDO';
+      btn.textContent = 'MIS RECIBOS DE SUELDO';
       btn.style.cssText = 'margin-top:10px; width:100%; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#0f172a,#1e3a5f); color:#fff; font-weight:800; font-size:13px; cursor:pointer; letter-spacing:0.03em; border:none;';
       btn.addEventListener('click', (e) => {
         e.preventDefault();
