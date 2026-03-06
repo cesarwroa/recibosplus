@@ -1,0 +1,7 @@
+{"ts":"2026-02-20T10:32:33+00:00","event":"add_employee","payload":{"tenant_id":26,"to":"***********O83@GMAIL.COM","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T12:17:34+00:00","event":"add_employee","payload":{"tenant_id":26,"to":"******roa@gmail.com","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T12:25:34+00:00","event":"add_employee","payload":{"tenant_id":27,"to":"******roa@gmail.com","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T12:48:27+00:00","event":"add_employee","payload":{"tenant_id":26,"to":"******roa@gmail.com","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T15:25:48+00:00","event":"add_employee","payload":{"tenant_id":28,"to":"***********O83@GMAIL.COM","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T15:42:03+00:00","event":"add_employee","payload":{"tenant_id":28,"to":"***********O83@GMAIL.COM","ok":true,"smtp_error":null}}
+{"ts":"2026-02-20T17:32:57+00:00","event":"add_employee","payload":{"tenant_id":29,"to":"******roa@gmail.com","ok":true,"smtp_error":null}}

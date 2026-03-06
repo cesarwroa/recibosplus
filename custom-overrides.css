@@ -1,0 +1,172 @@
+/* RecibosPlus custom overrides
+   Este archivo define estilos personalizados para mejorar la legibilidad y actualizar
+   la paleta de colores conforme a los requerimientos del cliente. Se aplica
+   texto blanco sobre fondos intensos, colores pastel en íconos principales,
+   y gradiente para el logo de Instagram. También ajusta bordes y elimina
+   colores violetas donde corresponda.
+*/
+
+/* Asegura que el texto se mantenga blanco sobre fondos azules intensos y gradientes */
+.bg-blue-600 *, .bg-blue-700 *, .bg-blue-800 *, .bg-gradient-to-r *, .bg-gradient-to-br * {
+  color: #ffffff !important;
+}
+
+/* Badge "Funcionalidades Principales" (y similares) en la sección #caracteristicas:
+   en el bundle se usa bg-purple-100 + text-purple-700. Como reemplazamos los
+   fondos y bordes púrpura/rosa por azul, forzamos texto blanco para mantener contraste. */
+#caracteristicas .bg-purple-100,
+#caracteristicas .bg-pink-100 {
+  background-color: #2563eb !important;
+}
+#caracteristicas .text-purple-700,
+#caracteristicas .text-pink-700 {
+  color: #ffffff !important;
+}
+
+/* En "Nosotros" los 3 recuadros deben tener el mismo borde (azul). */
+#nosotros .border-slate-100 {
+  border-color: #2563eb !important;
+}
+
+/* Paleta pastel para íconos de funcionalidades principales. La selección
+   se basa en el orden de aparición de los íconos en la sección de características.
+   Si el orden varía, puedes asignar manualmente clases a cada ícono y
+   actualizar estas reglas. */
+#caracteristicas svg:nth-of-type(1) {
+  color: #A8E6CF !important; /* Gestión de Recibos */
+}
+#caracteristicas svg:nth-of-type(2) {
+  color: #FFB6C1 !important; /* Firmas Digitales */
+}
+#caracteristicas svg:nth-of-type(3) {
+  color: #A0C4FF !important; /* Administración de Empleados */
+}
+#caracteristicas svg:nth-of-type(4) {
+  color: #FFFACD !important; /* Facturación Automatizada */
+}
+#caracteristicas svg:nth-of-type(5) {
+  color: #FBC4AB !important; /* Gestión de Vacaciones */
+}
+#caracteristicas svg:nth-of-type(6) {
+  color: #D1C4E9 !important; /* Carga Masiva */
+}
+
+/* Gradiente de Instagram para el ícono en footer o enlaces sociales */
+a[href*="instagram"] svg {
+  background: linear-gradient(45deg, #f58529 0%, #dd2a7b 33%, #8134af 66%, #515bd4 100%);
+  -webkit-background-clip: text;
+  color: transparent !important;
+}
+
+/* Elimina tonos violetas y rosas de fondos, bordes y anillos, reemplazándolos por azul.
+   Esto aplica tanto en íconos como en tarjetas y botones. */
+[class*="bg-purple-"], [class*="bg-pink-"] {
+  background-color: #2563eb !important;
+}
+[class*="border-purple-"], [class*="border-pink-"] {
+  border-color: #2563eb !important;
+}
+[class*="ring-purple-"], [class*="ring-pink-"] {
+  --tw-ring-color: #2563eb !important;
+}
+[class*="from-purple-"], [class*="from-pink-"],
+[class*="via-purple-"],  [class*="via-pink-"],
+[class*="to-purple-"],   [class*="to-pink-"] {
+  --tw-gradient-from: #2563eb !important;
+  --tw-gradient-to: #2563eb !important;
+  --tw-gradient-stops: #2563eb, #2563eb !important;
+}
+
+/* Íconos de carga de documentos en nómina: usa color negro en vez de violeta */
+#nomina-upload-icon svg, .upload-icon svg {
+  color: #000000 !important;
+}
+
+/* Elimina texto violeta/rosa de enlaces/spans (como "Subir documentos") pero NO de botones con fondo */
+/* Solo aplicar a elementos que NO tengan fondo azul/purple (es decir, links de texto) */
+span[class*="text-purple-"], span[class*="text-pink-"],
+p[class*="text-purple-"], p[class*="text-pink-"],
+label[class*="text-purple-"], label[class*="text-pink-"] {
+  color: #2563eb !important;
+}
+
+/* Forzar texto blanco solo en fondos intensos.
+   No aplicar a bg-blue-50/100/200 para evitar texto claro sobre fondo claro. */
+[class*="bg-blue-500"],
+[class*="bg-blue-600"],
+[class*="bg-blue-700"],
+[class*="bg-blue-800"],
+[class*="bg-blue-900"],
+[class*="bg-purple-"],
+[class*="bg-pink-"],
+[class*="bg-gradient-"],
+[class*="bg-blue-500"] *,
+[class*="bg-blue-600"] *,
+[class*="bg-blue-700"] *,
+[class*="bg-blue-800"] *,
+[class*="bg-blue-900"] *,
+[class*="bg-purple-"] *,
+[class*="bg-pink-"] *,
+[class*="bg-gradient-"] * {
+  color: #ffffff !important;
+}
+
+/* Links de "Subir documentos" en nómina: forzar azul solo si NO tienen fondo azul */
+a[class*="text-purple-"]:not([class*="bg-"]),
+a[class*="text-pink-"]:not([class*="bg-"]) {
+  color: #2563eb !important;
+}
+/* Hover states para links violetas */
+[class*="hover:text-purple-"]:hover, [class*="hover:text-pink-"]:hover {
+  color: #1d4ed8 !important;
+}
+[class*="hover:bg-purple-"]:hover, [class*="hover:bg-pink-"]:hover {
+  background-color: #1d4ed8 !important;
+}
+
+/* Añade borde azul a tarjetas de asistencia técnica si está ausente */
+#asistencia-card {
+  border: 1px solid #2563eb !important;
+}
+
+/* Feature 1: Verified badge checkmarks – prevent color overrides on small circles */
+div[data-rp-check-patched="true"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+div[data-rp-check-patched="true"] svg,
+div[data-rp-check-patched="true"] svg path {
+  fill: white !important;
+  color: white !important;
+}
+
+/* Feature 6: Monthly stats cards styling */
+#rp-ms .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* Feature 3: Saved signature UI */
+#rp-save-chk:checked {
+  accent-color: #2563eb;
+}
+
+/* Feature 4: Certificate button hover */
+.rp-vcb:hover {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+}
+
+/* Fix: Landing page text forced dark when on light bg */
+[data-rp-color-fixed="1"] {
+  color: #0f172a !important;
+}
+
+/* Fix: Password eye toggle button */
+button[title="Mostrar/ocultar contraseña"]:hover {
+  color: #2563eb !important;
+}
+button[title="Mostrar/ocultar contraseña"] svg {
+  color: inherit !important;
+  fill: none !important;
+}
